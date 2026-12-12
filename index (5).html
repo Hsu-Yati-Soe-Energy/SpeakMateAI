@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SpeakMate AI – Energy Engineering Edition</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=Noto+Sans+Thai:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f8;--panel:#fff;--ink:#12263a;--mute:#5a6d80;--line:#c9d6e2;--sun:#f2a900;--sunink:#12263a;--teal:#0e7c86;--tealbg:#dff1f2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1a28;--panel:#13283b;--ink:#e8f0f7;--mute:#9db0c2;--line:#264058;--tealbg:#0f3a43;--teal:#52c4cf;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1a28;--panel:#13283b;--ink:#e8f0f7;--mute:#9db0c2;--line:#264058;--tealbg:#0f3a43;--teal:#52c4cf;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Segoe UI",sans-serif;line-height:1.15;margin:0 0 .5rem}
+h1{font-size:clamp(2rem,6vw,3.6rem)}h2{font-size:clamp(1.5rem,3.5vw,2.1rem)}h3{font-size:1.1rem}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.bar{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap;padding:6px 0}
+.logo{font:700 1.15rem "Bricolage Grotesque",sans-serif;display:flex;align-items:center;gap:8px;margin-right:auto}
+.logo i{width:22px;height:22px;border-radius:50%;background:var(--sun);display:inline-block;box-shadow:0 0 0 4px rgba(242,169,0,.25)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;padding:6px 10px;border-radius:8px;font-size:.92rem}
+nav a:hover{background:var(--tealbg)}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:none;color:var(--ink);padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+section{padding:48px 0;border-top:1px solid var(--line)}
+.hero{padding:44px 0;border:0}
+.grid{display:grid;gap:16px}
+.hero .grid{grid-template-columns:1.1fr .9fr;align-items:center;gap:32px}
+@media(max-width:760px){.hero .grid{grid-template-columns:1fr}}
+.lead{color:var(--mute);font-size:1.1rem;max-width:52ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.btn{display:inline-block;background:var(--sun);color:var(--sunink);border:0;border-radius:10px;padding:10px 18px;font:500 1rem "IBM Plex Sans",sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+.wave{width:100%;height:70px;display:block;margin-top:10px}
+.cols{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.tag{display:inline-block;font-size:.78rem;background:var(--tealbg);color:var(--teal);border-radius:6px;padding:2px 8px;margin:0 4px 4px 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.filters button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:.9rem;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.news small{color:var(--mute)}
+details{margin-top:8px}summary{cursor:pointer;color:var(--teal)}
+.chat{display:flex;flex-direction:column;height:430px}
+.log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px}
+.m{max-width:86%;padding:10px 14px;border-radius:14px;white-space:pre-wrap}
+.m.u{align-self:flex-end;background:var(--ink);color:var(--bg)}
+.m.a{align-self:flex-start;background:var(--tealbg)}
+.row{display:flex;gap:8px;margin-top:10px}
+.row input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px;font:inherit}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chips button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.note{color:var(--mute);font-size:.88rem}
+footer{padding:32px 0;border-top:1px solid var(--line);color:var(--mute);font-size:.9rem}
+.track{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 4px}
+#pf{height:100%;width:0;background:var(--sun);transition:width .3s}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 12px}
+.tabs button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ckl{display:grid;gap:6px;margin-top:10px}.ckl label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px;font:inherit;cursor:pointer}
+.fc{font-size:1.6rem;font-family:"Bricolage Grotesque",sans-serif;margin:.2rem 0}
+.bad{color:#c0392b;text-decoration:line-through}.good{color:var(--teal);font-weight:500}
+.say{font-family:"Bricolage Grotesque",sans-serif;letter-spacing:.02em}
+.mini{border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;padding:4px 10px;font:inherit;font-size:.85rem;cursor:pointer;margin-right:4px}
+select{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:8px;font:inherit}
+.fix{border-left:3px solid var(--sun);padding:4px 8px;margin-top:8px}
+.ph{background:var(--panel);border-radius:8px;padding:6px 10px;margin-top:8px}
+.opts{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.opts label{display:flex;gap:6px;align-items:center}
+.th{font-family:"Noto Sans Thai","Leelawadee UI",Tahoma,sans-serif;font-size:1.7rem;line-height:1.35;margin:0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="logo"><i></i><span>SpeakMate AI</span></div>
+<nav aria-label="Main">
+<a href="#top" data-t="n1">Dashboard</a><a href="#speak" data-t="n2">AI Speaking</a><a href="#practice">Talk to Tutor</a><a href="#news" data-t="n3">Energy News</a><a href="#library" data-t="n4">Engineering Library</a><a href="#interview" data-t="n5">Interview Practice</a><a href="#level">My English</a><a href="#thai">Thai</a><a href="#thai">Thai</a>
+</nav>
+<div class="seg" role="group" aria-label="Language"><button id="lEN" aria-pressed="true">English</button><button id="lMY" aria-pressed="false">မြန်မာ</button></div>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap grid">
+<div>
+<h1 data-t="h1">Speak like an engineer. Follow the world’s energy industry.</h1>
+<p class="lead" data-t="lead">Practise professional English with an AI tutor, read a daily energy news dashboard, and learn the vocabulary of solar, power plants and grids.</p>
+<p><a class="btn" href="#speak" data-t="cta">Start speaking</a> <a class="btn ghost" href="#news" data-t="cta2">Read today’s news</a></p>
+<p class="note">Built for energy engineering students and working professionals.</p>
+</div>
+<div class="card">
+<h3 data-t="today">Today’s discussion</h3>
+<p style="font-size:1.15rem;margin:.3rem 0">“Will battery energy storage systems become essential for large-scale solar power plants?”</p>
+<svg class="wave" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 35 Q 25 0 50 35 T 100 35 T 150 35 T 200 35 T 250 35 T 300 35 T 350 35 T 400 35" fill="none" stroke="#f2a900" stroke-width="3"/><path d="M0 50 Q 25 25 50 50 T 100 50 T 150 50 T 200 50 T 250 50 T 300 50 T 350 50 T 400 50" fill="none" stroke="#0e7c86" stroke-width="2" opacity=".6"/></svg>
+<p><span class="tag">BESS</span><span class="tag">curtailment</span><span class="tag">dispatchable</span><span class="tag">LCOE</span></p>
+<button class="btn" id="topicGo" data-t="disc">Discuss with tutor</button>
+</div>
+</div></section>
+
+<section id="speak"><div class="wrap">
+<h2 data-t="sp">AI speaking room</h2>
+<p class="lead" data-t="spl">Type or use your microphone. The tutor answers in simple technical English, corrects your grammar and uses engineering vocabulary.</p>
+<div class="card chat">
+<div class="log" id="log" aria-live="polite"></div>
+<div class="chips" id="chips"></div>
+<div class="row">
+<input id="inp" aria-label="Your message" placeholder="Ask about solar, power plants, storage, grids…">
+<button class="btn ghost" id="mic" title="Speak" aria-label="Speak">🎤</button>
+<button class="btn" id="send" data-t="send">Send</button>
+</div>
+</div>
+<p class="note" data-t="demo">Demo tutor: answers come from a built-in set of engineering topics. Connect a language model to make it fully open-ended.</p>
+</div></section>
+
+<section id="news"><div class="wrap">
+<h2 data-t="nw">Global energy news</h2>
+<p class="lead" data-t="nwl">Daily dashboard with a short summary, key terms and discussion questions for each story.</p>
+<p class="note">Sample stories shown (December 2026). Daily refresh needs a news feed or editor connected to this page.</p>
+<div class="filters" id="filters" role="group" aria-label="Filter news"></div>
+<div class="grid cols news" id="newsGrid"></div>
+</div></section>
+
+<section id="library"><div class="wrap">
+<h2 data-t="lib">Engineering library</h2>
+<div class="grid cols" id="topics"></div>
+<h3 style="margin-top:32px" data-t="voc">Engineering vocabulary</h3>
+<div class="card tablewrap"><table>
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Generation capacity</td><td>Maximum power output</td></tr>
+<tr><td>Thermal efficiency</td><td>Useful energy output divided by energy input</td></tr>
+<tr><td>Pressure drop</td><td>Reduction in pressure through a system</td></tr>
+<tr><td>Collection efficiency</td><td>Percentage of particles captured</td></tr>
+<tr><td>Levelized cost of energy (LCOE)</td><td>Average lifetime cost per unit of energy</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section id="interview"><div class="wrap">
+<h2 data-t="iv">Interview practice</h2>
+<p class="lead" data-t="ivl">Pick a question, answer it aloud or in writing, and ask the tutor for feedback.</p>
+<div class="grid cols" id="qs"></div>
+</div></section>
+<section id="practice"><div class="wrap">
+<h2>Conversation practice with your AI tutor</h2>
+<p class="lead">Press 🎤, say a full sentence, and pause. The tutor shows what you said, fixes your mistakes, gives you a polished version to repeat, teaches a new advanced phrase and sets a challenge for your next answer. You can also type.</p>
+<div class="opts">
+<label>Topic <select id="ptopic"><option>Everyday life</option><option>Work and career</option><option>Energy engineering and solar power</option><option>A job interview</option><option>News and opinions</option></select></label>
+<label>Voice speed <select id="prate"><option value="0.7">Slow</option><option value="0.85" selected>Normal</option><option value="1">Fast</option></select></label>
+<label><input type="checkbox" id="pvoice" checked> Tutor speaks</label>
+<label><input type="checkbox" id="pmy"> Explain in Burmese too</label>
+</div>
+<div class="card chat" style="height:540px">
+<div class="log" id="plog" aria-live="polite"><div class="m a">Press <strong>Start conversation</strong> to begin.</div></div>
+<div class="row"><input id="pin" aria-label="Your answer" placeholder="Type your answer or press Speak"><button class="btn" id="pmic">🎤 Speak</button><button class="btn ghost" id="psend">Send</button></div>
+</div>
+<p><button class="btn" id="pstart">Start conversation</button> <button class="btn ghost" id="pend">Finish and review</button></p>
+<div id="psum"></div>
+<p class="note">Speak clearly, wait for the tutor, then answer. Use the new phrase in your next answer. Speech input works best in Chrome or Edge.</p>
+</div></section>
+<section id="thai"><div class="wrap">
+<h2>Thai for beginners</h2>
+<p class="lead">Start with survival phrases, numbers, the first letters and the five tones. Listen, repeat, then practise with your Thai tutor.</p>
+<div class="tabs" id="ttabs" role="tablist"><button role="tab" aria-selected="true" data-p="tph">Phrases</button><button role="tab" aria-selected="false" data-p="tnum">Numbers</button><button role="tab" aria-selected="false" data-p="tal">Letters</button><button role="tab" aria-selected="false" data-p="ttn">Tones</button><button role="tab" aria-selected="false" data-p="tpr">Practise with tutor</button></div>
+<p class="note">Romanisation is only a guide. If you hear no sound, your device may not have a Thai voice installed.</p>
+<div id="tph" class="tp"><p class="note">Men end polite sentences with <strong>ครับ (khrap)</strong>. Women use <strong>ค่ะ (kha)</strong>.</p><div class="grid cols" id="tphg"></div></div>
+<div id="tnum" class="tp" hidden><div class="grid cols" id="tnumg"></div></div>
+<div id="tal" class="tp" hidden><p class="note">Learn each letter with its name word. Thai consonants belong to three classes (middle, high, low) that decide the tone, so learn about 20 letters first, then the classes.</p><div class="grid cols" id="talg"></div></div>
+<div id="ttn" class="tp" hidden><div class="card"><h3>Five tones</h3><p>Thai has <strong>mid, low, falling, high</strong> and <strong>rising</strong> tones. The same sounds with a different tone are different words.</p></div><div class="grid cols" id="ttng" style="margin-top:16px"></div></div>
+<div id="tpr" class="tp" hidden>
+<div class="opts"><label>Topic <select id="ttopic"><option>Greetings and introductions</option><option>Ordering food</option><option>Shopping and prices</option><option>Directions and travel</option><option>Work and engineering</option></select></label><label><input type="checkbox" id="tmy"> Explain in Burmese too</label></div>
+<div class="card chat" style="height:540px"><div class="log" id="tlog" aria-live="polite"><div class="m a">Press <strong>Start Thai conversation</strong>. Answer in Thai, romanised Thai or English. The tutor teaches you how to say it.</div></div>
+<div class="row"><input id="tin" aria-label="Your answer" placeholder="Type in Thai, romanised Thai or English"><button class="btn ghost" id="tmic">🎤 Speak</button><button class="btn" id="tsend">Send</button></div></div>
+<p><button class="btn" id="tstart">Start Thai conversation</button></p>
+</div>
+</div></section>
+<section id="level"><div class="wrap">
+<h2>My English: from Intermediate to Advanced</h2>
+<p class="lead">General English for everyday life, work and study. Four things to work on: vocabulary, grammar, pronunciation and advanced phrases. About 20 minutes a day is enough to see progress.</p>
+<div class="card">
+<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong>Now: Intermediate (B1–B2)</strong><strong>Goal: Advanced (C1)</strong></div>
+<div class="track"><div id="pf"></div></div><p id="pt" class="note"></p>
+<details><summary>Rate yourself: tick what you can already do</summary><div id="ck" class="ckl"></div></details>
+</div>
+<div class="tabs" id="ltabs" role="tablist"><button role="tab" aria-selected="true" data-p="pv">Vocabulary</button><button role="tab" aria-selected="false" data-p="pg">Grammar</button><button role="tab" aria-selected="false" data-p="pp">Pronunciation</button><button role="tab" aria-selected="false" data-p="pa">Advanced phrases</button><button role="tab" aria-selected="false" data-p="pd">Daily plan</button></div>
+<div id="pv" class="lp">
+<div class="grid cols">
+<div class="card"><h3>Advanced word cards</h3><p class="fc" id="fcw"></p><p id="fcm" class="note"></p><button class="mini" id="fcl">🔊 Listen</button><button class="mini" id="fcs">Show meaning</button><button class="mini" id="fcn">Next word</button></div>
+<div class="card tablewrap"><h3>Upgrade your words</h3><table style="min-width:300px"><tbody id="up"></tbody></table></div>
+</div></div>
+<div id="pg" class="lp" hidden><div class="card"><h3>Grammar check</h3><div id="gq"></div></div>
+<div class="card tablewrap" style="margin-top:16px"><h3>Common mistakes</h3><table><tbody id="gl"></tbody></table></div></div>
+<div id="pp" class="lp" hidden><p class="note">Capital letters show the stressed syllable. Press Listen, then Say it: the microphone checks what it heard. Say the final sounds clearly (development, government, necessary).</p><div class="grid cols" id="pl"></div></div>
+<div id="pa" class="lp" hidden><p class="note">Press Try it to put the phrase in the AI speaking room, then finish the sentence with your own idea.</p><div class="grid cols" id="ph"></div></div>
+<div id="pd" class="lp" hidden><div class="card"><h3>20-minute daily routine</h3><ol><li><strong>5 min:</strong> learn 5 word cards, then use each in one spoken sentence.</li><li><strong>5 min:</strong> grammar check, then repeat the correct sentences aloud.</li><li><strong>5 min:</strong> say 5 pronunciation words and fix the ones the mic misses.</li><li><strong>5 min:</strong> talk with the tutor about any topic, using 2 advanced phrases.</li></ol><p class="note">Ask the tutor: “Correct my grammar and give me a more advanced way to say this.”</p></div></div>
+</div></section>
+</main>
+<footer><div class="wrap">SpeakMate AI · Energy Engineering Edition</div></footer>
+
+<script>
+var T={
+EN:{n1:"Dashboard",n2:"AI Speaking",n3:"Energy News",n4:"Engineering Library",n5:"Interview Practice",h1:"Speak like an engineer. Follow the world’s energy industry.",lead:"Practise professional English with an AI tutor, read a daily energy news dashboard, and learn the vocabulary of solar, power plants and grids.",cta:"Start speaking",cta2:"Read today’s news",today:"Today’s discussion",disc:"Discuss with tutor",sp:"AI speaking room",spl:"Type or use your microphone. The tutor answers in simple technical English, corrects your grammar and uses engineering vocabulary.",send:"Send",demo:"Demo tutor: answers come from a built-in set of engineering topics. Connect a language model to make it fully open-ended.",nw:"Global energy news",nwl:"Daily dashboard with a short summary, key terms and discussion questions for each story.",lib:"Engineering library",voc:"Engineering vocabulary",iv:"Interview practice",ivl:"Pick a question, answer it aloud or in writing, and ask the tutor for feedback.",all:"All",ask:"Discuss this",terms:"Key terms",qn:"Discussion questions",src:"Original source",greet:"Hello! I am your energy engineering tutor. Ask me about solar, power plants, storage or grids."},
+MY:{n1:"ဒက်ရှ်ဘုတ်",n2:"AI စကားပြောခန်း",n3:"စွမ်းအင်သတင်း",n4:"အင်ဂျင်နီယာ စာကြည့်တိုက်",n5:"အင်တာဗျူး လေ့ကျင့်ခန်း",h1:"အင်ဂျင်နီယာလို ပြောပါ။ ကမ္ဘာ့စွမ်းအင်လုပ်ငန်းကို လိုက်ကြည့်ပါ။",lead:"AI ဆရာနှင့် ပညာရှင်အဆင့် အင်္ဂလိပ်စကား လေ့ကျင့်ပါ။ နေ့စဉ်စွမ်းအင်သတင်းများ ဖတ်ပြီး solar၊ ဓာတ်အားပေးစက်ရုံနှင့် grid ဝေါဟာရများ လေ့လာပါ။",cta:"စကားပြောစတင်မည်",cta2:"ယနေ့သတင်းဖတ်မည်",today:"ယနေ့ ဆွေးနွေးရန်",disc:"ဆရာနှင့် ဆွေးနွေးမည်",sp:"AI စကားပြောခန်း",spl:"စာရိုက်ပါ သို့မဟုတ် မိုက်ခရိုဖုန်းသုံးပါ။ ဆရာက ရိုးရှင်းသော နည်းပညာအင်္ဂလိပ်စကားဖြင့် ဖြေပြီး သဒ္ဒါပြင်ပေးပါမည်။",send:"ပို့မည်",demo:"စမ်းသပ်ဆရာ - ပါဝင်ပြီးသား အင်ဂျင်နီယာခေါင်းစဉ်များမှသာ ဖြေပါသည်။ ဘာသာစကားမော်ဒယ်ချိတ်ဆက်ပါက ပိုပွင့်လင်းစွာ ဖြေနိုင်ပါမည်။",nw:"ကမ္ဘာ့စွမ်းအင်သတင်း",nwl:"သတင်းတစ်ပုဒ်စီအတွက် အကျဉ်းချုပ်၊ အဓိကဝေါဟာရနှင့် ဆွေးနွေးရန်မေးခွန်းများ။",lib:"အင်ဂျင်နီယာ စာကြည့်တိုက်",voc:"အင်ဂျင်နီယာ ဝေါဟာရများ",iv:"အင်တာဗျူး လေ့ကျင့်ခန်း",ivl:"မေးခွန်းတစ်ခုရွေးပြီး ဖြေကာ ဆရာထံ အကြံပြုချက်တောင်းပါ။",all:"အားလုံး",ask:"ဆွေးနွေးမည်",terms:"အဓိကဝေါဟာရ",qn:"ဆွေးနွေးရန်မေးခွန်း",src:"မူရင်းရင်းမြစ်",greet:"မင်္ဂလာပါ! ကျွန်ုပ်သည် သင့်စွမ်းအင်အင်ဂျင်နီယာဆရာဖြစ်ပါသည်။ solar၊ ဓာတ်အားပေးစက်ရုံ၊ storage သို့မဟုတ် grid အကြောင်း မေးနိုင်ပါသည်။"}
+};
+var NEWS=[
+{c:"Global",cat:"Policy",d:"December 2026",h:"Renewables set to overtake coal in electricity generation",s:"The IEA forecasts that renewable electricity generation will pass coal-fired generation in 2026, with grid flexibility and storage becoming more important.",t:["renewable generation","grid flexibility","energy storage"],q:["What limits renewable growth: generation or grids?","How can flexibility be added to a power system?"],u:"https://www.iea.org",o:"IEA"},
+{c:"Global",cat:"Grid",d:"December 2026",h:"Grid investment gains urgency as demand rises",s:"Reuters reports that growing electricity demand and shortages of grid equipment are increasing the need for investment in electricity infrastructure.",t:["transformer","load growth","grid modernization"],q:["Why are transformers a bottleneck?","What should utilities invest in first?"],u:"https://www.reuters.com/business/energy/",o:"Reuters"},
+{c:"Tunisia",cat:"Solar",d:"December 2026",h:"50 MW solar plant with 10 MW / 20 MWh battery advances",s:"A 50 MW solar project paired with a 10 MW / 20 MWh battery system is progressing in Tunisia.",t:["PV plant","BESS","two-hour storage"],q:["What does a 2-hour battery do for a solar plant?","How would you size the inverter?"],u:"https://www.energynewsnetwork.com",o:"Energy News Network"},
+{c:"Greece",cat:"Power Plants",d:"Earlier 2026",h:"GE wins 840 MW gas power plant project in Greece",s:"GE has been awarded a combined-cycle gas power plant project of 840 MW in Greece, an example of efficient thermal capacity supporting a changing grid.",t:["combined cycle","gas turbine","heat recovery"],q:["Why pair gas plants with renewables?","How is thermal efficiency improved?"],u:"https://www.ge.com",o:"GE"}
+];
+var TOP=[
+["Solar energy","PV design, PVsyst performance analysis, inverters, batteries and BESS, project development."],
+["Power plants","Thermal and combined-cycle plants, biomass and waste-to-energy, boilers, turbines, generators, O&amp;M."],
+["Energy engineering","Air pollution control, cyclone separators and filtration, energy efficiency, thermodynamics, fluid mechanics."],
+["Global energy industry","Renewable policy, electricity markets, grid modernization, hydrogen and storage."]];
+var QS=["Explain how a combined-cycle plant reaches high thermal efficiency.","How would you reduce particulate emissions from a biomass boiler?","What data do you check when a PV plant underperforms its PVsyst model?","When is a battery better than extra solar capacity?","Describe a cyclone separator to a non-engineer.","What is LCOE and why can it mislead?"];
+var KB=[
+{k:/^(hi|hello|hey|good (morning|afternoon|evening))\b/i,a:"Hello! I am your energy engineering tutor. You can ask me about solar cells, inverters, batteries, power plants, hydrogen or the grid. What would you like to talk about?"},
+{k:/perovskite|tandem/i,a:"Perovskite solar cells use a crystal structure that absorbs light very well and can be made cheaply. Perovskite–silicon tandem cells have passed 30% efficiency in the lab, higher than silicon alone (about 27% record). The main challenges are long-term stability, moisture and large-scale manufacturing.\nWould you like to compare tandem cells with silicon?"},
+{k:/thin.?film|cdte|cigs|amorphous/i,a:"Thin-film solar cells deposit very thin layers, such as cadmium telluride (CdTe) or CIGS, on glass or metal. They use less material, handle heat and diffuse light well, and can be flexible. Module efficiency is usually lower than crystalline silicon (roughly 15–20%), so they need more area.\nWhich matters more for your project: efficiency or cost per watt?"},
+{k:/topcon|perc\b|hjt|heterojunction|bifacial|back.?contact|n.?type/i,a:"Modern silicon technologies improve the basic cell. PERC adds a rear passivation layer to reduce recombination. TOPCon (tunnel oxide passivated contact) and HJT (heterojunction) reach higher efficiency and have better temperature coefficients. Bifacial modules collect light on both sides, which can add roughly 5–15% energy depending on the ground albedo.\nDo you want to compare TOPCon and HJT?"},
+{k:/monocrystalline|polycrystalline|types? of (solar|pv|cell|panel)|kinds? of (solar|pv|cell|panel)|(other|another|different) solar|solar cells?\b/i,a:"The main solar cell types are:\n1) Monocrystalline silicon: high efficiency (about 20–23% for modules) and now the market leader.\n2) Polycrystalline silicon: cheaper but lower efficiency, now rare.\n3) Thin-film (CdTe, CIGS): lower efficiency, good in heat.\n4) Advanced silicon designs: PERC, TOPCon, heterojunction (HJT), bifacial.\n5) Emerging: perovskite and tandem cells.\nWhich type would you like me to explain?"},
+{k:/(solar|panel|module|cell).*efficien|efficien.*(solar|panel|module|cell)/i,a:"Module efficiency is the share of sunlight converted to electricity under standard test conditions. Commercial modules are typically about 20–23%. Real output also depends on temperature (silicon loses roughly 0.3–0.4% of power per °C above 25°C), soiling, shading and inverter losses.\nIs your site hot, dusty or cloudy?"},
+{k:/soiling|dust|dirt|cleaning/i,a:"Soiling is dust and dirt on modules. It blocks light and can cut energy by a few percent, and much more in dry, dusty regions. Solutions include scheduled cleaning, robotic cleaners and anti-soiling coatings. The cleaning schedule balances the cost of cleaning against the energy lost.\nHow often would you clean a plant in a desert?"},
+{k:/tilt|azimuth|tracker|tracking|orientation/i,a:"Fixed-tilt systems face the equator at an angle close to the site latitude. Single-axis trackers follow the sun from east to west and can raise energy yield by roughly 15–25%, at a higher cost and with more maintenance. They are common in utility-scale plants.\nWould you use a tracker on a small rooftop?"},
+{k:/pvsyst|performance ratio|simulation/i,a:"PVsyst simulates PV systems. You enter weather data, module and inverter models, tilt and losses such as shading, soiling, temperature, mismatch and wiring. It gives annual energy yield, performance ratio (PR) and P50/P90 estimates. A good plant often has a PR of about 80–85%.\nShall we go through the loss diagram?"},
+{k:/inverter|mppt|string inverter|central inverter/i,a:"An inverter converts DC power from the modules into AC power for the grid. MPPT (maximum power point tracking) adjusts the voltage to extract the most power. String inverters suit rooftops and many utility plants; central inverters suit very large plants. Key terms: DC/AC ratio, clipping, efficiency curve.\nWhat DC/AC ratio would you choose, and why?"},
+{k:/hydrogen|electroly|fuel cell/i,a:"Green hydrogen is made by electrolysis, which splits water using renewable electricity. It can store energy for a long time and decarbonise industry, but the round-trip efficiency is only about 30–40% and costs are still high. Key terms: electrolyser, fuel cell, round-trip efficiency.\nWhere would hydrogen make more sense than batteries?"},
+{k:/grid|transmission|curtail|inertia|frequency/i,a:"As solar and wind grow, grids need flexibility: storage, demand response, stronger transmission and fast-ramping plants. Curtailment happens when renewable output must be reduced because the grid cannot use it. Inverter-based plants can also offer grid-forming support to replace some inertia.\nWhat is the biggest grid problem in your country?"},
+{k:/boiler|steam|rankine|biomass|waste.?to/i,a:"In a steam power plant, a boiler turns water into high-pressure steam, the steam turbine converts that energy into rotation, and the generator makes electricity. This is the Rankine cycle. Biomass and waste-to-energy plants burn fuel to make the steam. Key terms: superheater, condenser, heat rate.\nWould you like to see how a condenser works?"},
+{k:/\bwind\b/i,a:"Wind turbines convert the kinetic energy of the wind into electricity. Power rises with the cube of wind speed, so site selection is critical. Typical capacity factors are about 25–35% onshore and 40–50% offshore. Key terms: rotor, nacelle, capacity factor.\nHow do wind and solar complement each other?"},
+{k:/payback|price|how much.*solar|solar.*(cost|price)/i,a:"Solar PV costs have fallen sharply, and utility-scale solar is among the cheapest sources of new electricity in many countries. Payback for rooftop systems is often 4–10 years, depending on electricity prices and incentives. Key terms: CAPEX, OPEX, payback period, LCOE.\nHow would you calculate a payback period?"},
+{k:/combined|hrsg|heat recovery/i,a:"A combined-cycle plant uses a gas turbine and a steam turbine. Exhaust heat from the gas turbine goes to a heat recovery steam generator (HRSG), which makes steam for the steam turbine. This raises thermal efficiency above 55%.\nWould you like to look at the HRSG?",m:"Combined-cycle စက်ရုံသည် gas turbine နှင့် steam turbine နှစ်မျိုးလုံး သုံးသည်။ Gas turbine ၏ အပူကို HRSG ဖြင့် ပြန်သုံး၍ ရေနွေးငွေ့ထုတ်သည်။"},
+{k:/battery|bess|storage/i,a:"A battery energy storage system (BESS) shifts solar energy from midday to the evening peak and reduces curtailment. Key terms: round-trip efficiency, depth of discharge, duration.\nHow many hours of storage would you size, and why?",m:"BESS သည် နေ့လယ်ထုတ်သော solar စွမ်းအင်ကို ညနေ peak အချိန်သို့ ရွှေ့ပေးပြီး curtailment လျှော့ချပေးသည်။"},
+{k:/cyclone|dust|filter|pollution/i,a:"A cyclone separator spins the gas so particles move to the wall and fall out. Key terms: collection efficiency, pressure drop, cut diameter. Higher inlet velocity improves collection but raises pressure drop.\nWhat particle size are you trying to capture?",m:"Cyclone separator သည် ဓာတ်ငွေ့ကို လည်စေ၍ အမှုန်များကို နံရံဘက်သို့ ပို့ကာ ကျစေသည်။ Collection efficiency မြင့်လျှင် pressure drop လည်း မြင့်တတ်သည်။"},
+{k:/lcoe|cost/i,a:"LCOE is the average lifetime cost per unit of energy. It includes capital cost, operating cost, fuel and the discount rate. It does not capture system costs such as grid and storage.\nCan you compare solar and gas using LCOE?",m:"LCOE ဆိုသည်မှာ စွမ်းအင်တစ်ယူနစ်အတွက် သက်တမ်းတစ်လျှောက် ပျမ်းမျှကုန်ကျစရိတ် ဖြစ်သည်။"},
+{k:/solar|pv|pvsyst|inverter/i,a:"In a solar PV plant, modules produce DC power and inverters convert it to AC. Performance ratio compares actual output with the ideal output, and PVsyst is used to simulate it.\nShould we discuss losses such as soiling or temperature?",m:"Solar PV တွင် module များက DC ထုတ်ပြီး inverter က AC သို့ပြောင်းသည်။ Performance ratio ဖြင့် စွမ်းဆောင်ရည်ကို ဆန်းစစ်သည်။"}];
+var lang="EN",news=NEWS,cat="All";
+function $(i){return document.getElementById(i)}
+function tr(k){return T[lang][k]}
+function applyLang(){
+document.documentElement.lang=lang=="MY"?"my":"en";
+document.querySelectorAll("[data-t]").forEach(function(e){var v=tr(e.dataset.t);if(v)e.textContent=v});
+$("lEN").setAttribute("aria-pressed",lang=="EN");$("lMY").setAttribute("aria-pressed",lang=="MY");
+renderNews();
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function renderNews(){
+var cats=["All"].concat(NEWS.map(function(n){return n.cat}).filter(function(v,i,a){return a.indexOf(v)==i}));
+$("filters").innerHTML=cats.map(function(c){return '<button aria-pressed="'+(c==cat)+'" data-c="'+c+'">'+(c=="All"?tr("all"):c)+'</button>'}).join("");
+$("newsGrid").innerHTML=NEWS.map(function(n,i){return n.cat!=cat&&cat!="All"?"":
+'<article class="card"><small>'+n.d+' · '+n.c+' · '+n.cat+'</small><h3>'+esc(n.h)+'</h3><p>'+esc(n.s)+'</p><p>'+n.t.map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join("")+'</p><details><summary>'+tr("qn")+'</summary><ul>'+n.q.map(function(q){return '<li><a href="#speak" data-q="'+esc(q)+'">'+esc(q)+'</a></li>'}).join("")+'</ul></details><p><a href="'+n.u+'" target="_blank" rel="noopener">'+tr("src")+': '+esc(n.o)+'</a></p></article>'}).join("");
+}
+function add(cls,txt){var d=document.createElement("div");d.className="m "+cls;d.textContent=txt;$("log").appendChild(d);$("log").scrollTop=1e9}
+var shist=[];
+var dictBad=false;
+function micMsg(c){return c=="no-speech"?"I did not hear any speech. Press 🎤 again and start speaking right away. If it keeps happening, check that your microphone is not muted and that the right input device is selected in your browser and system sound settings.":c=="not-allowed"||c=="service-not-allowed"?"Microphone permission is blocked. Click the lock icon in the address bar, set Microphone to Allow, then reload the page.":c=="audio-capture"?"No microphone was found. Plug in or enable a microphone, then try again.":c=="network"?"The browser’s speech service could not be reached. Check your internet connection and try again.":c=="aborted"?"Listening was stopped.":"Microphone error ("+c+"). Please try again or type your message."}
+function webSR(lang,id,bid,send,fail){var R=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!R){fail("Voice input is not available in this browser. Use Chrome or Edge, or tap the microphone key on your keyboard while typing.");return}
+try{var r=new R(),b=$(bid),old=b.textContent;r.lang=lang;r.interimResults=true;
+r.onstart=function(){b.textContent="🎙 Listening…"};
+r.onresult=function(e){var t="";for(var k=0;k<e.results.length;k++)t+=e.results[k][0].transcript;$(id).value=t};
+r.onerror=function(ev){if(ev.error!="aborted")fail(micMsg(ev.error))};
+r.onend=function(){b.textContent=old;if($(id).value.trim())send()};
+r.start()}catch(x){fail("The microphone could not start.")}}
+function offReply(q){var hit=KB.filter(function(b){return b.k.test(q)})[0];
+var out=hit?hit.a:"I can explain: solar cell types (mono, poly, thin-film, perovskite, TOPCon, bifacial), efficiency, soiling, trackers, PVsyst, inverters, batteries and BESS, hydrogen, the grid, combined-cycle and steam plants, cyclone separators, wind and LCOE. Which one would you like? For any other question, open this page from your claude.ai link to use the full AI tutor.";
+if(lang=="MY"&&hit&&hit.m)out+="\n\n"+hit.m;
+if(q.split(" ").length>2&&/\b(i is|he go|she go|they was|i has|dont)\b/i.test(q))out+="\n\nGrammar tip: check subject–verb agreement.";
+add("a",out);speak(out)}
+function reply(q){shist.push(["Learner",q]);add("a","…");var th=$("log").lastChild;
+sm().then(function(s){if(!s)return null;return s("You are a friendly English tutor and an energy engineering expert. The learner is an intermediate English speaker who is an energy engineer. Answer the learner's LAST message directly and correctly in clear professional English: 3-5 short sentences, 1-2 technical terms, then ONE follow-up question. If the learner made a grammar mistake, add a final line that starts with Better: and the corrected sentence. Plain text only."+(lang=="MY"?" Then add 1-2 sentences of Burmese explanation.":"")+"\n\n"+shist.map(function(h){return h[0]+": "+h[1]}).join("\n")+"\nTutor:",{cache:false,modelTier:"quick"}).then(function(r){return r.text})})
+.then(function(t){th.remove();if(t){shist.push(["Tutor",t]);add("a",t);speak(t)}else offReply(q)})
+.catch(function(){th.remove();offReply(q)})}
+function speak(t){try{if(lang=="EN"&&window.speechSynthesis){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t.split("\n")[0]);u.lang="en-US";speechSynthesis.speak(u)}}catch(e){}}
+function ask(q){q=(q||$("inp").value).trim();if(!q)return;add("u",q);$("inp").value="";reply(q)}
+$("send").onclick=function(){ask()};
+$("inp").onkeydown=function(e){if(e.key=="Enter")ask()};
+$("mic").onclick=function(){
+try{speechSynthesis.cancel()}catch(x){}
+if(dict&&!dictBad){if(lis){dict.stop().catch(function(){})}else{dT="inp";base=$("inp").value.trim();dict.start().catch(function(e){dictBad=true;add("a","The cloud microphone is unavailable ("+((e&&e.code)||"error")+"). Switching to your browser’s microphone.");webSR("en-US","inp","mic",function(){ask()},function(m){add("a",m)})})}return}
+var R=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!R){add("a","Voice input is not available in this browser. Use Chrome or Edge, open the page in the Claude app, or tap the microphone key on your phone keyboard while typing.");return}
+try{var r=new R();r.lang="en-US";r.onerror=function(ev){if(ev.error!="aborted")add("a",micMsg(ev.error))};r.onresult=function(e){ask(e.results[0][0].transcript)};r.start()}catch(e){add("a","Microphone could not start. Check browser permissions.")}
+};
+$("topicGo").onclick=function(){location.hash="speak";ask("Will battery energy storage systems become essential for large-scale solar power plants?")};
+$("filters").onclick=function(e){if(e.target.dataset.c){cat=e.target.dataset.c;renderNews()}};
+$("newsGrid").onclick=function(e){var q=e.target.dataset&&e.target.dataset.q;if(q){ask(q)}};
+$("lEN").onclick=function(){lang="EN";applyLang()};
+$("lMY").onclick=function(){lang="MY";applyLang()};
+$("chips").innerHTML=["How does a combined-cycle plant work?","Explain BESS","What is LCOE?","How does a cyclone separator work?"].map(function(q){return '<button>'+q+'</button>'}).join("");
+$("chips").onclick=function(e){if(e.target.tagName=="BUTTON")ask(e.target.textContent)};
+$("topics").innerHTML=TOP.map(function(t){return '<div class="card"><h3>'+t[0]+'</h3><p class="note">'+t[1]+'</p></div>'}).join("");
+$("qs").innerHTML=QS.map(function(q){return '<div class="card"><p>'+q+'</p><button class="btn ghost" data-q="'+q+'"></button></div>'}).join("");
+document.querySelectorAll("#qs button").forEach(function(b){b.textContent=T.EN.ask;b.onclick=function(){location.hash="speak";ask(b.dataset.q)}});
+var UP=[["big", "substantial"], ["good", "beneficial"], ["bad", "detrimental"], ["show", "demonstrate"], ["help", "facilitate"], ["need", "require"], ["get", "obtain"], ["think about", "consider"], ["problem", "obstacle / challenge"], ["enough", "sufficient"], ["about", "approximately"], ["very important", "crucial"], ["try", "attempt / strive"], ["change", "adapt / modify"]];
+var FC=[["reluctant", "Not willing to do something.", "She was reluctant to change her plans."], ["inevitable", "Certain to happen; impossible to avoid.", "Some delays were inevitable."], ["ambiguous", "Having more than one possible meaning.", "The instructions were ambiguous."], ["meticulous", "Very careful about details.", "He is meticulous about his reports."], ["resilient", "Able to recover quickly from difficulty.", "Resilient teams adapt to setbacks."], ["pragmatic", "Practical rather than theoretical.", "We need a pragmatic solution."], ["inherent", "Existing as a natural part of something.", "Risk is inherent in any project."], ["mitigate", "Make something less severe.", "We mitigated the risk by testing early."]];
+var GR=[["She don’t like coffee.", "She doesn’t like coffee.", "He/she/it takes doesn’t, not don’t."], ["I am agree with you.", "I agree with you.", "Agree is a verb, not an adjective."], ["I have lived here since five years.", "I have lived here for five years.", "Use for + a period; since + a starting point."], ["He gave me many advices.", "He gave me a lot of advice.", "Advice is uncountable."], ["We discussed about the plan.", "We discussed the plan.", "Discuss has no preposition."], ["If I will have time, I will call you.", "If I have time, I will call you.", "No will after if."], ["She is more tall than me.", "She is taller than me.", "Short adjectives take -er."], ["I look forward to meet you.", "I look forward to meeting you.", "To here is a preposition: use -ing."], ["The news are good.", "The news is good.", "News is uncountable and singular."]];
+var PR=[["comfortable", "KUMF-ter-bul"], ["vegetable", "VEJ-tuh-bul"], ["development", "dih-VEL-up-munt"], ["environment", "in-VY-run-munt"], ["particularly", "per-TIK-yuh-ler-lee"], ["necessary", "NESS-uh-sair-ee"], ["Wednesday", "WENZ-day"], ["schedule", "SKED-jool"], ["government", "GUV-ern-munt"], ["opportunity", "op-er-TOO-nih-tee"]];
+var PH=[["Giving an opinion", "In my view, …", "In my view, online learning is more flexible."], ["Giving an opinion", "As far as I’m concerned, …", "As far as I’m concerned, quality matters more than speed."], ["Explaining", "The main reason is that …", "The main reason is that people lack time."], ["Cause and effect", "As a result, …", "As a result, many students work part-time."], ["Comparing", "Whereas cities are …, villages are …", "Whereas cities are noisy, villages are calm."], ["Contrast", "On the other hand, …", "On the other hand, remote work can feel isolating."], ["Being careful", "It could be argued that …", "It could be argued that experience matters most."], ["Disagreeing politely", "I see your point, but …", "I see your point, but I take a different view."], ["Giving an example", "A case in point is …", "A case in point is the rise of remote work."], ["Interview", "I took the lead on …", "I took the lead on a team project."], ["Interview", "This resulted in …", "This resulted in a 10% improvement."]];
+var CK=["I explain technical ideas without searching for words","I use precise verbs such as require, enhance, mitigate","I know 10+ advanced words such as inevitable and pragmatic","I use he/she/it + verb-s correctly","I use for/since and uncountable nouns correctly","I can use conditionals (if … would …)","I stress the right syllable in long technical words","I say final sounds (-t, -d, -s) clearly","People understand me the first time","I can disagree politely","I can compare technologies with linking phrases","I answer interview questions with a clear structure"];
+var ck={},fi=0,gi=0,sh=false;
+try{ck=JSON.parse(localStorage.getItem("sm_ck")||"{}")}catch(e){}
+function prog(){var n=CK.filter(function(c,i){return ck[i]}).length,p=Math.round(n/CK.length*100);$("pf").style.width=p+"%";$("pt").textContent=n+" of "+CK.length+" skills ticked ("+p+"%). "+(p<35?"Level: Intermediate. Keep building the basics.":p<70?"Level: Upper-intermediate. You are close to the bridge.":"Level: Approaching Advanced. Focus on fluency and precision.")}
+$("ck").innerHTML=CK.map(function(c,i){return '<label><input type="checkbox" data-i="'+i+'"'+(ck[i]?" checked":"")+'> '+c+'</label>'}).join("");
+$("ck").onchange=function(e){ck[e.target.dataset.i]=e.target.checked;try{localStorage.setItem("sm_ck",JSON.stringify(ck))}catch(x){}prog()};
+prog();
+function say(w,rate){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(w);u.lang="en-US";u.rate=rate||.85;speechSynthesis.speak(u)}catch(e){}}
+function card(){var f=FC[fi%FC.length];$("fcw").textContent=f[0];$("fcm").textContent=sh?f[1]+" Example: "+f[2]:"Try to explain it first, then press Show meaning."}
+$("fcs").onclick=function(){sh=!sh;card()};$("fcn").onclick=function(){fi++;sh=false;card()};$("fcl").onclick=function(){say(FC[fi%FC.length][0])};card();
+$("up").innerHTML=UP.map(function(u){return '<tr><td class="bad">'+u[0]+'</td><td class="good">'+u[1]+'</td></tr>'}).join("");
+$("gl").innerHTML=GR.map(function(g){return '<tr><td class="bad">'+esc(g[0])+'</td><td class="good">'+esc(g[1])+'</td></tr>'}).join("");
+function gram(){var g=GR[gi%GR.length],a=Math.random()<.5?[g[1],g[0]]:[g[0],g[1]];$("gq").innerHTML='<p>Which sentence is correct?</p>'+a.map(function(s){return '<button class="opt" data-ok="'+(s==g[1])+'">'+esc(s)+'</button>'}).join("")+'<p id="gf" class="note"></p><button class="mini" id="gn">Next question</button>';$("gn").onclick=function(){gi++;gram()}}
+$("gq").onclick=function(e){var o=e.target.dataset.ok;if(o===undefined)return;var g=GR[gi%GR.length];$("gf").textContent=(o=="true"?"Correct. ":"Not quite. Correct: "+g[1]+" ")+g[2]};gram();
+$("pl").innerHTML=PR.map(function(p,i){return '<div class="card"><div class="fc">'+p[0]+'</div><div class="say">'+p[1]+'</div><p><button class="mini" data-l="'+i+'">🔊 Listen</button><button class="mini" data-s="'+i+'">🎤 Say it</button></p><p class="note" id="r'+i+'"></p></div>'}).join("");
+$("pl").onclick=function(e){var d=e.target.dataset;if(d.l!==undefined)say(PR[d.l][0],.7);if(d.s!==undefined){var i=d.s,out=$("r"+i),R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){out.textContent="Voice input is not supported in this browser.";return}try{var r=new R();r.lang="en-US";out.textContent="Listening…";r.onresult=function(ev){var h=ev.results[0][0].transcript.toLowerCase().trim();out.textContent=h.indexOf(PR[i][0])>-1?"Heard “"+h+"”. Clear!":"Heard “"+h+"”. Listen again and repeat slowly."};r.onerror=function(){out.textContent="Could not hear you. Check microphone permission."};r.start()}catch(x){out.textContent="Microphone could not start."}}};
+$("ph").innerHTML=PH.map(function(p,i){return '<div class="card"><small class="note">'+p[0]+'</small><div class="fc" style="font-size:1.2rem">'+esc(p[1])+'</div><p class="note">'+esc(p[2])+'</p><button class="mini" data-t="'+i+'">Try it</button><button class="mini" data-h="'+i+'">🔊 Listen</button></div>'}).join("");
+$("ph").onclick=function(e){var d=e.target.dataset;if(d.h!==undefined)say(PH[d.h][2],.85);if(d.t!==undefined){$("inp").value=PH[d.t][1].replace(" …"," ").replace("…","");location.hash="speak";$("inp").focus()}};
+$("ltabs").onclick=function(e){var p=e.target.dataset.p;if(!p)return;document.querySelectorAll("#ltabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.p==p)});document.querySelectorAll(".lp").forEach(function(d){d.hidden=d.id!=p})};
+var hist=[],busy=false,dict=null,base="",wasL=false,lis=false,dT="pin";
+function sm(){return window.claude?claude.use("sample"):Promise.resolve(null)}
+if(window.claude){claude.use("dictation").then(function(d){if(!d)return;dict=d;
+d.onPartial(function(u){$(dT).value=(base+" "+u.text).trim()});
+d.onFinal(function(u){base=(base+" "+u.text).trim();$(dT).value=base});
+d.onState(function(u){lis=u.state=="listening";var mb=$(dT=="tin"?"tmic":dT=="inp"?"mic":"pmic");mb.textContent=lis?"⏹ Stop":"🎤 Speak";if(lis)wasL=true;if(u.state=="idle"&&wasL){wasL=false;if($(dT).value.trim())setTimeout(dT=="tin"?tsend:dT=="inp"?function(){ask()}:psend,200)}})}).catch(function(){})}
+function pbub(c,h){var d=document.createElement("div");d.className="m "+c;d.style.whiteSpace="normal";d.innerHTML=h;$("plog").appendChild(d);$("plog").scrollTop=1e9;return d}
+function pr(first){var my=$("pmy").checked;return "You are a warm English speaking tutor. The learner is Intermediate (B1-B2) and wants to reach Advanced (C1). Topic: "+$("ptopic").value+". Talk like in a real conversation: reply in 2-3 short natural sentences, then ask ONE follow-up question. "+(first?"This is the start: greet briefly and ask the first question. corrections must be an empty list.":"Check the learner's LAST message for grammar, word choice and unnatural phrasing. List up to 3 corrections (said, better, why in simple English). If there are no errors return an empty list and praise briefly in the reply.")+" Always give field polished: the learner's LAST message rewritten in natural, polished, advanced English with the same meaning (empty string at the start). Always give ONE new advanced phrase (text, meaning, example) that fits the conversation, and a short challenge asking the learner to use that phrase in their next answer. If the learner used your previous phrase, praise it."+(my?" Also give field my: one short sentence in Burmese explaining the main correction or the phrase.":"")+" Return ONLY JSON: {\"reply\":\"\",\"polished\":\"\",\"corrections\":[{\"said\":\"\",\"better\":\"\",\"why\":\"\"}],\"phrase\":{\"text\":\"\",\"meaning\":\"\",\"example\":\"\"},\"challenge\":\"\""+(my?",\"my\":\"\"":"")+"}\n\nConversation so far:\n"+hist.map(function(h){return h[0]+": "+h[1]}).join("\n")}
+function trender(r){var h=esc(r.reply||"");
+(r.corrections||[]).forEach(function(c){h+='<div class="fix"><span class="bad">'+esc(c.said)+'</span> → <span class="good">'+esc(c.better)+'</span><br><small>'+esc(c.why)+'</small></div>'});
+if(r.polished)h+='<div class="ph"><b>Polished version:</b> '+esc(r.polished)+' <button class="mini" data-say="'+esc(r.polished)+'">🔊</button></div>';
+if(r.phrase&&r.phrase.text)h+='<div class="ph"><b>New phrase:</b> '+esc(r.phrase.text)+' <button class="mini" data-say="'+esc(r.phrase.text)+'">🔊</button><br>'+esc(r.phrase.meaning)+'<br><em>'+esc(r.phrase.example)+'</em></div>';
+if(r.challenge)h+='<div class="ph"><b>Your challenge:</b> '+esc(r.challenge)+'</div>';
+if(r.my)h+='<div class="ph" lang="my">'+esc(r.my)+'</div>';
+pbub("a",h)}
+function perr(e){return e&&e.code=="none"?"Live AI is not available in this view. Open the page from your claude.ai link while signed in. The built-in tutor still works for conversation practice.":e&&e.code=="not_granted"?"Permission was declined. Press Start again and allow the tutor to answer.":e&&e.code=="rate_limited"?"Too many requests. Wait a moment and try again.":"The tutor could not answer. Please try again."}
+var OQ={"Everyday life":["How was your morning?","What do you usually do on weekends?","Tell me about your favourite food and why you like it.","What are you planning for tomorrow?","Describe the place where you live."],"Work and career":["What do you do at work or in your studies?","What is the hardest part of your job?","Where do you see yourself in five years?","Tell me about a project you are proud of.","How do you work with other people in a team?"],"Energy engineering and solar power":["Why is solar power growing so fast?","What is the biggest challenge for the power grid today?","Do you think batteries will become essential for solar plants? Why?","How does a power plant produce electricity?","What energy topic would you like to learn more about?"],"A job interview":["Tell me about yourself.","Why do you want this job?","What is your greatest strength?","Describe a problem you solved at work.","Why should we choose you?"],"News and opinions":["What news story interested you this week?","Is working from home better than working in an office? Why?","How is technology changing our lives?","What is the most important problem in the world today?","Do you prefer to live in a city or in the countryside?"]};
+var CMP={big:"bigger",large:"larger",easy:"easier",cheap:"cheaper",fast:"faster",small:"smaller",high:"higher",low:"lower",tall:"taller",long:"longer",short:"shorter",hard:"harder"};
+var RL=[[/\bI am agree\b/i,"I agree","Agree is a verb, so say “I agree”."],
+[/\b(he|she|it) (don't|don’t|dont)\b/i,function(m,a){return a+" doesn’t"},"With he, she or it, use “doesn’t”."],
+[/\b(he|she|it) (go|work|like|want|need|live|come|make|use|produce|depend|have)\b/i,function(m,a,b){return a+" "+(b=="have"?"has":b=="go"?"goes":b+"s")},"With he, she or it, the verb takes -s."],
+[/\b(informations|advices|equipments|furnitures|peoples)\b/i,function(m){return m.slice(0,-1).replace(/^peopl$/i,"people")},"This noun does not take -s (information, advice, equipment, people)."],
+[/\bdiscuss(ed|ing)? about\b/i,function(m,a){return "discuss"+(a||"")},"Discuss has no preposition: “discuss the plan”."],
+[/\bmore (cheap|big|fast|small|high|low|tall|long|short|large|easy|hard)\b/i,function(m,a){return CMP[a.toLowerCase()]},"Short adjectives take -er, not “more”."],
+[/\bsince (\d+|a|one|two|three|four|five) (years?|months?|weeks?|days?)\b/i,"for $1 $2","Use “for” with a period of time and “since” with a starting point."],
+[/\bI (very|too) (like|love|want)\b/i,"I really $2","Use “really”, not “very”, before a verb."],
+[/\blook forward to (meet|see|hear)\b/i,function(m,a){return "look forward to "+a+"ing"},"After “to” here, use the -ing form."],
+[/\bI have (\d+) years old\b/i,"I am $1 years old","Use “am” for age."],
+[/\bdepend of\b/i,"depend on","Say “depend on”."],
+[/(^|\s)i(?=\s)/,"$1I","Write “I” with a capital letter."]];
+var UPG=[[/\bvery important\b/gi,"crucial"],[/\bvery big\b/gi,"substantial"],[/\bvery good\b/gi,"excellent"],[/\bvery bad\b/gi,"terrible"],[/\bvery tired\b/gi,"exhausted"],[/\bvery happy\b/gi,"delighted"],[/\bvery hard\b/gi,"challenging"],[/\ba lot of\b/gi,"a great deal of"],[/\bI think\b/g,"In my view,"],[/\bI want to\b/g,"I would like to"],[/\bI don['’]t know\b/gi,"I’m not sure"]];
+var offNote=false;
+function offT(t,first){var q=OQ[$("ptopic").value]||OQ["Everyday life"],cor=[];
+if(t){RL.forEach(function(r){var m=t.match(r[0]);if(m&&cor.length<3){cor.push({said:m[0].trim(),better:m[0].replace(r[0],r[1]).trim(),why:r[2]})}})}
+var i=hist.filter(function(h){return h[0]=="Tutor"}).length,ph=PH[i%PH.length];
+var lead=first?"Hello! Let’s practise English together. ":cor.length?"Good try. Let’s fix a small thing. ":t.split(/\s+/).length<5?"Nice. Next time, try a longer answer with a reason. ":"Interesting, thank you for sharing. ";
+var pol=t||"";RL.forEach(function(r){pol=pol.replace(new RegExp(r[0].source,r[0].flags.replace("g","")+"g"),r[1])});
+UPG.forEach(function(u){pol=pol.replace(u[0],u[1])});
+pol=pol.trim();if(pol){pol=pol.charAt(0).toUpperCase()+pol.slice(1);if(!/[.!?]$/.test(pol))pol+="."}
+var nrm=function(x){return (x||"").toLowerCase().replace(/[.!?\s]+$/,"").trim()};
+if(nrm(pol)==nrm(t))pol="";
+if(!offNote){offNote=true;pbub("a","<small>You are using the built-in tutor. For the full AI tutor, open this page from your claude.ai link while signed in.</small>")}
+return {reply:lead+q[i%q.length],polished:pol,corrections:cor,phrase:{text:ph[1],meaning:"Useful for: "+ph[0].toLowerCase(),example:ph[2]},challenge:"Use “"+ph[1]+"” in your next answer."}}
+function pturn(text){if(busy)return;busy=true;var first=!text;if(text){hist.push(["Learner",text]);pbub("u",esc(text))}
+var w=pbub("a","Tutor is thinking…");
+sm().then(function(s){if(!s)return offT(text,first);return s.json(pr(first),{cache:false,modelTier:"quick"})})
+.then(function(r){w.remove();hist.push(["Tutor",(r.reply||"")+(r.phrase?" [new phrase: "+r.phrase.text+"] ":" ")+(r.challenge||"")]);trender(r);if($("pvoice").checked)say((r.reply||"")+" "+(r.challenge||""),+$("prate").value)})
+.catch(function(e){w.textContent=perr(e)})
+.then(function(){busy=false})}
+function psend(){var t=$("pin").value.trim();if(!t||busy)return;$("pin").value="";base="";pturn(t)}
+$("psend").onclick=psend;$("pin").onkeydown=function(e){if(e.key=="Enter")psend()};
+$("pstart").onclick=function(){if(busy)return;hist=[];$("plog").innerHTML="";$("psum").innerHTML="";pturn("")};
+$("plog").onclick=function(e){if(e.target.dataset.say)say(e.target.dataset.say,.8)};
+$("pmic").onclick=function(){try{speechSynthesis.cancel()}catch(x){}
+if(dict&&!dictBad){if(lis){dict.stop().catch(function(){})}else{dT="pin";base=$("pin").value.trim();dict.start().catch(function(){dictBad=true;pbub("a","The cloud microphone is unavailable. Switching to your browser’s microphone.");webSR("en-US","pin","pmic",psend,function(m){pbub("a",m)})})}return}
+var R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){pbub("a","Voice input is not supported in this browser. Please type your answer.");return}
+try{var r=new R();r.lang="en-US";r.onresult=function(ev){$("pin").value=ev.results[0][0].transcript;psend()};r.start()}catch(x){}};
+$("pend").onclick=function(){if(busy||hist.length<2)return;busy=true;$("psum").innerHTML='<div class="card">Preparing your review…</div>';
+sm().then(function(s){if(!s)throw{code:"none"};return s.json("You are an English tutor. Review this practice session for an Intermediate learner aiming for Advanced. Return ONLY JSON: {\"strengths\":[\"\"],\"mistakes\":[{\"pattern\":\"\",\"fix\":\"\"}],\"phrases\":[\"\"],\"next_goal\":\"\"}. At most 2 strengths, 3 mistakes, 5 phrases.\n\n"+hist.map(function(h){return h[0]+": "+h[1]}).join("\n"),{cache:false,modelTier:"quick"})})
+.then(function(r){$("psum").innerHTML='<div class="card"><h3>Session review</h3><p><b>Strengths:</b> '+(r.strengths||[]).map(esc).join("; ")+'</p><p><b>Fix these patterns:</b></p><ul>'+(r.mistakes||[]).map(function(m){return '<li>'+esc(m.pattern)+' → <span class="good">'+esc(m.fix)+'</span></li>'}).join("")+'</ul><p><b>Phrases to review:</b> '+(r.phrases||[]).map(esc).join("; ")+'</p><p><b>Next goal:</b> '+esc(r.next_goal||"")+'</p></div>'})
+.catch(function(e){$("psum").innerHTML='<div class="card">'+esc(perr(e))+'</div>'})
+.then(function(){busy=false})};
+var THP=[["สวัสดี","sa-wat-dee","Hello / Goodbye"],["ขอบคุณ","khop khun","Thank you"],["ขอโทษ","khor thot","Sorry / Excuse me"],["ไม่เป็นไร","mai pen rai","It’s OK / Never mind"],["ใช่","chai","Yes, that’s right"],["ไม่ใช่","mai chai","No, that’s not right"],["คุณชื่ออะไร","khun chue arai","What is your name?"],["ผมชื่อ… / ฉันชื่อ…","phom chue… / chan chue…","My name is… (man / woman)"],["ยินดีที่ได้รู้จัก","yin-dee thi dai ru-jak","Nice to meet you"],["ผมเป็นวิศวกร","phom pen wit-sa-wa-kon","I am an engineer (man; woman: ฉัน)"],["ไม่เข้าใจ","mai khao-jai","I don’t understand"],["พูดช้าๆ หน่อย","phut cha-cha noi","Please speak slowly"],["เท่าไหร่","thao-rai","How much?"],["แพงไป","phaeng pai","Too expensive"],["อร่อย","a-roi","Delicious"],["ไม่เผ็ด","mai phet","Not spicy"],["ห้องน้ำอยู่ที่ไหน","hong-nam yu thi-nai","Where is the toilet?"],["ช่วยด้วย","chuai duai","Help!"]];
+var THN=[["ศูนย์","suun","0"],["หนึ่ง","nueng","1"],["สอง","song","2"],["สาม","sam","3"],["สี่","si","4"],["ห้า","ha","5"],["หก","hok","6"],["เจ็ด","chet","7"],["แปด","paet","8"],["เก้า","kao","9"],["สิบ","sip","10"],["ยี่สิบ","yi-sip","20"],["ร้อย","roi","100"]];
+var THA=[["ก","ไก่","gor gai","chicken"],["ข","ไข่","khor khai","egg"],["ค","ควาย","khor khwai","buffalo"],["ง","งู","ngor nguu","snake"],["จ","จาน","jor jaan","plate"],["ด","เด็ก","dor dek","child"],["ต","เต่า","dtor dtao","turtle"],["น","หนู","nor nuu","mouse"],["ม","ม้า","mor maa","horse"],["ร","เรือ","ror ruea","boat"],["ว","แหวน","wor waen","ring"],["ย","ยักษ์","yor yak","giant"]];
+var THT=[["มา","maa","mid tone","come"],["ใหม่","mài","low tone","new"],["ไม่","mâi","falling tone","not"],["ไม้","máai","high tone","wood"],["ไหม","mǎi","rising tone","…, right? (question word)"],["ม้า","máa","high tone","horse"],["หมา","mǎa","rising tone","dog"]];
+function sayTh(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="th-TH";u.rate=.7;speechSynthesis.speak(u)}catch(e){}}
+function thCards(id,arr,f,k){$(id).innerHTML=arr.map(function(a,i){return '<div class="card">'+f(a)+'<p><button class="mini" data-th="'+esc(a[k||0])+'">🔊 Listen</button></p></div>'}).join("")}
+thCards("tphg",THP,function(a){return '<div class="fc" style="font-size:1.4rem">'+a[0]+'</div><div class="say">'+a[1]+'</div><p class="note">'+a[2]+'</p>'});
+thCards("tnumg",THN,function(a){return '<div class="fc">'+a[2]+' · '+a[0]+'</div><div class="say">'+a[1]+'</div>'});
+thCards("talg",THA,function(a){return '<div class="fc" style="font-size:2.2rem">'+a[0]+'</div><div>'+a[1]+' <span class="say">('+a[2]+')</span></div><p class="note">'+a[3]+'</p>'},1);
+thCards("ttng",THT,function(a){return '<div class="fc">'+a[0]+' <span class="say" style="font-size:1rem">'+a[1]+'</span></div><p class="note">'+a[2]+': '+a[3]+'</p>'});
+["tphg","tnumg","talg","ttng"].forEach(function(id){$(id).onclick=function(e){if(e.target.dataset.th)sayTh(e.target.dataset.th)}});
+$("ttabs").onclick=function(e){var p=e.target.dataset.p;if(!p)return;document.querySelectorAll("#ttabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.p==p)});document.querySelectorAll(".tp").forEach(function(d){d.hidden=d.id!=p})};
+var thist=[],tbusy=false;
+function tbub(c,h){var d=document.createElement("div");d.className="m "+c;d.style.whiteSpace="normal";d.innerHTML=h;$("tlog").appendChild(d);$("tlog").scrollTop=1e9;return d}
+function tpr(first){var my=$("tmy").checked;return "You are a patient Thai teacher for an absolute beginner who is also learning English. Topic: "+$("ttopic").value+". Use very simple Thai: short sentences and common words. Each turn say something in Thai, then ask ONE very simple question. "+(first?"This is the start: greet and ask the first question; corrections must be an empty list.":"Check the learner's LAST message, which may be Thai script, romanised Thai or English. If they tried Thai, list up to 2 corrections (said, better, why in simple English). If they answered in English, show how to say it in Thai.")+" Give ONE new useful word or phrase (thai, roman, meaning). Always give roman (simple romanisation) and english for your Thai."+(my?" Also give field my: one short sentence in Burmese explaining the new word.":"")+" Return ONLY JSON: {\"thai\":\"\",\"roman\":\"\",\"english\":\"\",\"corrections\":[{\"said\":\"\",\"better\":\"\",\"why\":\"\"}],\"word\":{\"thai\":\"\",\"roman\":\"\",\"meaning\":\"\"},\"challenge\":\"\""+(my?",\"my\":\"\"":"")+"}\n\nConversation so far:\n"+thist.map(function(h){return h[0]+": "+h[1]}).join("\n")}
+function trTh(r){var h='<div class="fc" style="font-size:1.3rem">'+esc(r.thai)+' <button class="mini" data-th="'+esc(r.thai)+'">🔊</button></div><div class="say">'+esc(r.roman)+'</div><div class="note">'+esc(r.english)+'</div>';
+(r.corrections||[]).forEach(function(c){h+='<div class="fix"><span class="bad">'+esc(c.said)+'</span> → <span class="good">'+esc(c.better)+'</span><br><small>'+esc(c.why)+'</small></div>'});
+if(r.word&&r.word.thai)h+='<div class="ph"><b>New word:</b> '+esc(r.word.thai)+' <span class="say">('+esc(r.word.roman)+')</span> = '+esc(r.word.meaning)+' <button class="mini" data-th="'+esc(r.word.thai)+'">🔊</button></div>';
+if(r.challenge)h+='<div class="ph"><b>Your challenge:</b> '+esc(r.challenge)+'</div>';
+if(r.my)h+='<div class="ph" lang="my">'+esc(r.my)+'</div>';
+tbub("a",h)}
+function tturn(text){if(tbusy)return;tbusy=true;var first=!text;if(text){thist.push(["Learner",text]);tbub("u",esc(text))}
+var w=tbub("a","Tutor is thinking…");
+sm().then(function(s){if(!s)throw{code:"none"};return s.json(tpr(first),{cache:false,modelTier:"quick"})})
+.then(function(r){w.remove();thist.push(["Tutor",(r.thai||"")+" ("+(r.english||"")+")"+(r.word?" [new word: "+r.word.thai+"] ":" ")+(r.challenge||"")]);trTh(r);sayTh(r.thai||"")})
+.catch(function(e){w.textContent=perr(e)})
+.then(function(){tbusy=false})}
+function tsend(){var t=$("tin").value.trim();if(!t||tbusy)return;$("tin").value="";base="";tturn(t)}
+$("tsend").onclick=tsend;$("tin").onkeydown=function(e){if(e.key=="Enter")tsend()};
+$("tstart").onclick=function(){if(tbusy)return;thist=[];$("tlog").innerHTML="";tturn("")};
+$("tlog").onclick=function(e){if(e.target.dataset.th)sayTh(e.target.dataset.th)};
+$("tmic").onclick=function(){try{speechSynthesis.cancel()}catch(x){}
+if(dict&&!dictBad){if(lis){dict.stop().catch(function(){})}else{dT="tin";base=$("tin").value.trim();dict.start({language:"th"}).catch(function(){dictBad=true;tbub("a","The cloud microphone is unavailable. Switching to your browser’s microphone.");webSR("th-TH","tin","tmic",tsend,function(m){tbub("a",m)})})}return}
+var R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){tbub("a","Voice input is not supported in this browser. Please type your answer.");return}
+try{var r=new R();r.lang="th-TH";r.onresult=function(ev){$("tin").value=ev.results[0][0].transcript;tsend()};r.start()}catch(x){}};
+add("a",T.EN.greet);
+applyLang();
+</script>
+</body>
+</html>
